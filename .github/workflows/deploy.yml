@@ -1,0 +1,23 @@
+name: Deployment Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Afficher Début du déploiement
+        run: echo "Début du déploiement"
+
+      - name: Récupérer et afficher le secret DEPLOY_TOKEN
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          echo "Récupération du token de déploiement..."
+          echo "Valeur du secret DEPLOY_TOKEN : $DEPLOY_TOKEN"
+
+      - name: Afficher Fin du déploiement
+        run: echo "Déploiement terminé par Jeff Bakeneghe"
